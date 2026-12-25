@@ -21,10 +21,14 @@ func change_map(map_path: String):
 	# TODO delete the current map (just free all of "Map" 's children)
 	
 	var map = load(map_path).instantiate()
+	var map_parent = Network.server_node.get_node("Map") if multiplayer.is_server() else Network.client_node.get_node("Map")
+	
+	for child in map_parent.get_children():
+		child.queue_free()
 	
 	if multiplayer.is_server():
 		map.get_node("ClientOnly").queue_free()
-		Network.server_node.get_node("Map").add_child(map)
 	else:
 		map.get_node("ServerOnly").queue_free()
-		Network.client_node.get_node("Map").add_child(map)
+	
+	map_parent.add_child(map)

@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://ca7f8ru1mg8ey" path="res://disconnect_button.gd" id="2_16m57"]
 [ext_resource type="Script" uid="uid://bbjc1tnwuy14b" path="res://network/rpc.gd" id="2_l7njw"]
 [ext_resource type="Script" uid="uid://b4toqjl1ct5yc" path="res://network/server.gd" id="3_l7njw"]
-[ext_resource type="StyleBox" uid="uid://csol3exyg4fhv" path="res://stylebox.tres" id="4_l7njw"]
 
 [node name="World" type="Node" unique_id=682056448]
 
@@ -16,9 +15,9 @@ script = ExtResource("2_l7njw")
 
 [node name="Map" type="Node" parent="Client" unique_id=608896075]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Client" unique_id=754634018]
+[node name="CanvasLayer" type="CanvasLayer" parent="Client/Map" unique_id=754634018]
 
-[node name="AwaitingServerMenu" type="Control" parent="Client/CanvasLayer" unique_id=1373481182]
+[node name="AwaitingServerMenu" type="Control" parent="Client/Map/CanvasLayer" unique_id=1373481182]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -32,7 +31,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Client/CanvasLayer/AwaitingServerMenu" unique_id=218088075]
+[node name="Label" type="Label" parent="Client/Map/CanvasLayer/AwaitingServerMenu" unique_id=218088075]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -49,7 +48,7 @@ text = "Waiting for the server to respond..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DisconnectButton" type="Button" parent="Client/CanvasLayer/AwaitingServerMenu" unique_id=1386819441]
+[node name="DisconnectButton" type="Button" parent="Client/Map/CanvasLayer/AwaitingServerMenu" unique_id=1386819441]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -63,36 +62,6 @@ offset_bottom = 34.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Back"
-script = ExtResource("2_16m57")
-
-[node name="PlayerList" type="Label" parent="Client/CanvasLayer" unique_id=905938873]
-offset_right = 373.0
-offset_bottom = 234.0
-
-[node name="EscapeMenu" type="CenterContainer" parent="Client/CanvasLayer" unique_id=1057749652]
-visible = false
-offset_left = 523.0
-offset_top = 294.5
-offset_right = 628.0
-offset_bottom = 352.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Panel" type="PanelContainer" parent="Client/CanvasLayer/EscapeMenu" unique_id=1778028042]
-layout_mode = 2
-theme_override_styles/panel = ExtResource("4_l7njw")
-
-[node name="Vertical" type="VBoxContainer" parent="Client/CanvasLayer/EscapeMenu/Panel" unique_id=1362224933]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Client/CanvasLayer/EscapeMenu/Panel/Vertical" unique_id=1316412912]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-text = "Press escape to return to game"
-
-[node name="DisconnectButton" type="Button" parent="Client/CanvasLayer/EscapeMenu/Panel/Vertical" unique_id=1853032082]
-layout_mode = 2
-text = "Disconnect"
 script = ExtResource("2_16m57")
 
 [node name="Server" type="Node" parent="." unique_id=1960978760]

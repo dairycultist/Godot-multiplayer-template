@@ -1,13 +1,49 @@
 [gd_scene format=3 uid="uid://cwyk1dwsumfjy"]
 
 [ext_resource type="Texture2D" uid="uid://diogyyvqcxvai" path="res://icon.svg" id="1_6slyc"]
+[ext_resource type="Script" uid="uid://cse3p28p3xyru" path="res://maps/game.gd" id="1_42yok"]
+[ext_resource type="StyleBox" uid="uid://csol3exyg4fhv" path="res://stylebox.tres" id="2_pwco0"]
+[ext_resource type="Script" uid="uid://ca7f8ru1mg8ey" path="res://disconnect_button.gd" id="3_42yok"]
 
 [node name="Game" type="Node" unique_id=621928921]
 
 [node name="ClientOnly" type="Node" parent="." unique_id=1309067637]
+script = ExtResource("1_42yok")
 
 [node name="Sprite2D" type="Sprite2D" parent="ClientOnly" unique_id=775446146]
 scale = Vector2(5, 0.2)
 texture = ExtResource("1_6slyc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ClientOnly" unique_id=1998667411]
+
+[node name="PlayerList" type="Label" parent="ClientOnly/CanvasLayer" unique_id=560867513]
+offset_right = 373.0
+offset_bottom = 234.0
+
+[node name="EscapeMenu" type="CenterContainer" parent="ClientOnly/CanvasLayer" unique_id=94953093]
+visible = false
+offset_left = 523.0
+offset_top = 294.5
+offset_right = 628.0
+offset_bottom = 352.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ClientOnly/CanvasLayer/EscapeMenu" unique_id=1258339538]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_pwco0")
+
+[node name="Vertical" type="VBoxContainer" parent="ClientOnly/CanvasLayer/EscapeMenu/Panel" unique_id=2129919378]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ClientOnly/CanvasLayer/EscapeMenu/Panel/Vertical" unique_id=87660930]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Press escape to return to game"
+
+[node name="DisconnectButton" type="Button" parent="ClientOnly/CanvasLayer/EscapeMenu/Panel/Vertical" unique_id=592899052]
+layout_mode = 2
+text = "Disconnect"
+script = ExtResource("3_42yok")
 
 [node name="ServerOnly" type="Node" parent="." unique_id=633743002]
