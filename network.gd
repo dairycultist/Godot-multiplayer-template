@@ -7,16 +7,24 @@ extends Node
 
 # The server and client code focus on game logic.
 
+# player data object; data like their username and stuff
+class PDO:
+	var username: String
+	
+	@warning_ignore("shadowed_variable")
+	func _init(username: String) -> void:
+		self.username = username
+
 var _server := ENetMultiplayerPeer.new()
 var _client := ENetMultiplayerPeer.new()
 
-var server_api: MultiplayerAPI
-var client_api: MultiplayerAPI
+var _server_api: MultiplayerAPI
+var _client_api: MultiplayerAPI
 
 var server_node: Server
 var client_node: Client
 
-func host_server(map: PackedScene, username: String, port: int) -> Error:
+func host_server(map: PackedScene, pdo: PDO, port: int) -> Error:
 	
 	# create a local server
 	var result := _server.create_server(port, 8)
@@ -39,11 +47,11 @@ func host_server(map: PackedScene, username: String, port: int) -> Error:
 	await get_tree().current_scene.child_entered_tree
 	
 	_set_up_server(map)
-	_set_up_client(map, username)
+	_set_up_client(map, pdo)
 	
 	return Error.OK
 
-func join_server(map: PackedScene, username: String, address: String, port: int) -> Error:
+func join_server(map: PackedScene, pdo: PDO, address: String, port: int) -> Error:
 	
 	# create a client to connect to the remote server
 	var result := _client.create_client(address, port)
@@ -59,7 +67,7 @@ func join_server(map: PackedScene, username: String, address: String, port: int)
 	await get_tree().current_scene.child_entered_tree
 	
 	get_tree().current_scene.get_node("Server").queue_free() # destroy server node, we don't need it
-	_set_up_client(map, username)
+	_set_up_client(map, pdo)
 	
 	return Error.OK
 
@@ -68,8 +76,8 @@ func leave_server(reason: String = "") -> void:
 	server_node = null
 	client_node = null
 	
-	server_api = null
-	client_api = null
+	_server_api = null
+	_client_api = null
 	
 	get_tree().change_scene_to_file("res://network/title.tscn")
 	await get_tree().scene_changed
@@ -85,33 +93,33 @@ func leave_server(reason: String = "") -> void:
 
 func _set_up_server(map: PackedScene):
 	
-	server_api = SceneMultiplayer.new()
-	server_api.multiplayer_peer = _server
+	_server_api = SceneMultiplayer.new()
+	_server_api.multiplayer_peer = _server
 	
 	server_node = get_tree().current_scene.get_node("Server")
-	server_node.get_tree().set_multiplayer(server_api, server_node.get_path())
+	server_node.get_tree().set_multiplayer(_server_api, server_node.get_path())
 	
-	server_api.peer_connected.connect(server_node._on_peer_connected)
-	server_api.peer_disconnected.connect(server_node._on_peer_disconnected)
+	_server_api.peer_connected.connect(server_node._on_peer_connected)
+	_server_api.peer_disconnected.connect(server_node._on_peer_disconnected)
 	
 	var server_map := map.instantiate()
 	server_map.get_node("ClientOnly").queue_free()
 	server_node.add_child(server_map)
 
-func _set_up_client(map: PackedScene, username: String):
+func _set_up_client(map: PackedScene, pdo: PDO):
 	
-	client_api = SceneMultiplayer.new()
-	client_api.multiplayer_peer = _client
+	_client_api = SceneMultiplayer.new()
+	_client_api.multiplayer_peer = _client
 	
 	client_node = get_tree().current_scene.get_node("Client")
-	client_node.get_tree().set_multiplayer(client_api, client_node.get_path())
-	client_node.local_username = username
+	client_node.get_tree().set_multiplayer(_client_api, client_node.get_path())
+	client_node.local_pdo = pdo
 	
-	client_api.peer_connected.connect(client_node._on_peer_connected)
-	client_api.peer_disconnected.connect(client_node._on_peer_disconnected)
-	client_api.connected_to_server.connect(client_node._on_connected_to_server)
-	client_api.connection_failed.connect(client_node._on_connection_failed)
-	client_api.server_disconnected.connect(client_node._on_server_disconnected)
+	_client_api.peer_connected.connect(client_node._on_peer_connected)
+	_client_api.peer_disconnected.connect(client_node._on_peer_disconnected)
+	_client_api.connected_to_server.connect(client_node._on_connected_to_server)
+	_client_api.connection_failed.connect(client_node._on_connection_failed)
+	_client_api.server_disconnected.connect(client_node._on_server_disconnected)
 	
 	var client_map := map.instantiate()
 	client_map.get_node("ServerOnly").queue_free()

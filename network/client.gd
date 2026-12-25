@@ -1,7 +1,9 @@
 extends Node
 class_name Client
 
-var local_username: String
+var local_pdo: Network.PDO
+var remote_pdo: Dictionary[int, Network.PDO]
+
 var _connected := false
 
 func _process(_delta: float) -> void:

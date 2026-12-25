@@ -29,7 +29,7 @@ text = "Press escape to return to game"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DisonnectButton" type="Button" parent="Client/CanvasLayer/EscapeMenu" unique_id=1853032082]
+[node name="DisconnectButton" type="Button" parent="Client/CanvasLayer/EscapeMenu" unique_id=1853032082]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -76,7 +76,7 @@ text = "Waiting for the server to respond..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Client/CanvasLayer/AwaitingServerMenu" unique_id=1386819441]
+[node name="DisconnectButton" type="Button" parent="Client/CanvasLayer/AwaitingServerMenu" unique_id=1386819441]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

@@ -12,7 +12,5 @@ tunnel to connect to.
 - Add infrastructure for the server being able to deny a client from initially connecting
   (gives client an error) for a reason decided by the programmer (same username as another
   player, game already started, etc)
-- Generalize locally associating a player's username with their ID for associating a player's
-  data object with their ID
-- Add Popups for title stuff
 - Readd chat
+- Send one's own PDO to other players when they connect

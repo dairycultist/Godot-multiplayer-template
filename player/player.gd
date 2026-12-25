@@ -2,9 +2,6 @@ extends CharacterBody2D
 
 var is_local: bool
 
-# automatically populated when player is instanced
-var player_username: String
-
 func _enter_tree() -> void:
 	
 	# identify who this player belongs to
@@ -28,7 +25,7 @@ func _ready() -> void:
 	
 	if is_local:
 		$Camera.make_current()
-		$Username.text = Network.client_node.local_username
+		$Username.text = Network.client_node.local_pdo.username
 
 func _physics_process(_delta: float) -> void:
 	
