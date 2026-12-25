@@ -1,9 +1,12 @@
 extends Node
 class_name Client
 
+@warning_ignore("unused_signal")
+signal remote_pdo_registered(id: int, pdo: Dictionary[String, Variant])
+signal remote_pdo_deregistered(id: int, pdo: Dictionary[String, Variant])
+
 var local_pdo: Dictionary[String, Variant]
-## remote peer ID to their pdo
-var remote_pdo: Dictionary[int, Dictionary]
+var remote_pdo: Dictionary[int, Dictionary] # remote peer ID to their pdo
 
 var _connected := false
 
@@ -18,7 +21,9 @@ func _on_peer_connected(id: int):
 
 func _on_peer_disconnected(id: int):
 	# deregister that player's data object
+	var pdo = remote_pdo.get(id)
 	remote_pdo.erase(id)
+	remote_pdo_deregistered.emit(id, pdo)
 
 func _on_connected_to_server():
 	

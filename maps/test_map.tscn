@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cwyk1dwsumfjy"]
 
 [ext_resource type="Texture2D" uid="uid://diogyyvqcxvai" path="res://icon.svg" id="1_6slyc"]
-[ext_resource type="Script" uid="uid://cse3p28p3xyru" path="res://maps/game.gd" id="1_42yok"]
+[ext_resource type="Script" uid="uid://cse3p28p3xyru" path="res://maps/test_map_client.gd" id="1_42yok"]
 [ext_resource type="StyleBox" uid="uid://csol3exyg4fhv" path="res://stylebox.tres" id="2_pwco0"]
 [ext_resource type="Script" uid="uid://ca7f8ru1mg8ey" path="res://disconnect_button.gd" id="3_42yok"]
 
