@@ -19,6 +19,11 @@ func _process(_delta: float) -> void:
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			$CanvasLayer/EscapeMenu.visible = true
+	
+	$CanvasLayer/PlayerList.text = local_pdo.get("username")
+	
+	for key in remote_pdo.keys():
+		$CanvasLayer/PlayerList.text += "\n" + remote_pdo.get(key).get("username")
 
 func _on_peer_connected(id: int):
 	# send our player data object to the newly connected user

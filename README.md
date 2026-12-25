@@ -13,5 +13,6 @@ tunnel to connect to.
   (gives client an error) for a reason decided by the programmer (same username as another
   player, game already started, etc)
 - Readd chat
-- Send one's own PDO to other players when they connect
 - Lobby
+- Readd player spawning (occurs after you start the game from the lobby based on the PDOs we have,
+  also locks other players from joining)

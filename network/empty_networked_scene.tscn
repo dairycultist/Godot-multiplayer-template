@@ -13,12 +13,6 @@ script = ExtResource("1_3kjn3")
 [node name="RPC" type="Node" parent="Client" unique_id=1949738789]
 script = ExtResource("2_l7njw")
 
-[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Client" unique_id=1382076172]
-_spawnable_scenes = PackedStringArray("uid://d18s3cdq05uem")
-spawn_path = NodePath("../Players")
-
-[node name="Players" type="Node" parent="Client" unique_id=1315074750]
-
 [node name="CanvasLayer" type="CanvasLayer" parent="Client" unique_id=754634018]
 
 [node name="EscapeMenu" type="Label" parent="Client/CanvasLayer" unique_id=867725792]
@@ -96,16 +90,12 @@ grow_vertical = 2
 text = "Back"
 script = ExtResource("2_16m57")
 
+[node name="PlayerList" type="Label" parent="Client/CanvasLayer" unique_id=905938873]
+offset_right = 373.0
+offset_bottom = 234.0
+
 [node name="Server" type="Node" parent="." unique_id=1960978760]
 script = ExtResource("3_l7njw")
 
 [node name="RPC" type="Node" parent="Server" unique_id=721815803]
 script = ExtResource("2_l7njw")
-
-[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Server" unique_id=1595159971]
-_spawnable_scenes = PackedStringArray("uid://d18s3cdq05uem")
-spawn_path = NodePath("../Players")
-
-[node name="Players" type="Node" parent="Server" unique_id=638511346]
-
-[node name="Chat" type="Node" parent="Server" unique_id=201479053]

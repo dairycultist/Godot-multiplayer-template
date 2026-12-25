@@ -9,7 +9,5 @@ func register_pdo(pdo: Dictionary[String, Variant]):
 	
 	if multiplayer.is_server():
 		Network.server_node.remote_pdo.set(multiplayer.get_remote_sender_id(), pdo)
-		print("Server got ", pdo.get("username"))
 	else:
 		Network.client_node.remote_pdo.set(multiplayer.get_remote_sender_id(), pdo)
-		print("Client got ", pdo.get("username"))
