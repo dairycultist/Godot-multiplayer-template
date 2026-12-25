@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cwyk1dwsumfjy"]
+
+[ext_resource type="Texture2D" uid="uid://diogyyvqcxvai" path="res://icon.svg" id="1_6slyc"]
+
+[node name="Game" type="Node" unique_id=621928921]
+
+[node name="ClientOnly" type="Node" parent="." unique_id=1309067637]
+
+[node name="Sprite2D" type="Sprite2D" parent="ClientOnly" unique_id=775446146]
+scale = Vector2(5, 0.2)
+texture = ExtResource("1_6slyc")
+
+[node name="ServerOnly" type="Node" parent="." unique_id=633743002]

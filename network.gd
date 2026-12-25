@@ -1,15 +1,11 @@
 extends Node
 
 # This script provides helpers for hosting, joining, and leaving a server.
+# DON'T use this to get information about the network; use the local
+# "multiplayer" property instead (because the host has both the server and
+# the client, and this property tells you which one a given node is).
 
-# To get information about the network connection, use the "multiplayer"
-# property local to a given node (since one Network can have both a client
-# and server with different network connection properties).
-# For example, "multiplayer.is_server()" and "multiplayer.get_unique_id()"
-
-# To get information about the network game logic, use "Network.server_node"
-# and "Network.client_node".
-# For example, "Network.client_node.local_username"
+# The server and client code focus on game logic.
 
 var _server := ENetMultiplayerPeer.new()
 var _client := ENetMultiplayerPeer.new()
@@ -20,8 +16,8 @@ var client_api: MultiplayerAPI
 var server_node: Server
 var client_node: Client
 
-func host_server(username: String, port: int) -> Error:
-
+func host_server(map: PackedScene, username: String, port: int) -> Error:
+	
 	# create a local server
 	var result := _server.create_server(port, 8)
 	
@@ -35,29 +31,19 @@ func host_server(username: String, port: int) -> Error:
 		_server.close()
 		return result
 	
-	# load the scene, waiting for both its children to enter the tree (but not
-	# yet call _ready) so we can set up their path's multiplayer API
-	server_api = SceneMultiplayer.new()
-	server_api.multiplayer_peer = _server
-	
-	client_api = SceneMultiplayer.new()
-	client_api.multiplayer_peer = _client
-	
-	get_tree().change_scene_to_file("res://scenes/networked.tscn")
+	# set up scene's multiplayer, waiting for both its children to enter the
+	# tree (but not yet call _ready) so we can set up their path's multiplayer API
+	get_tree().change_scene_to_file("res://network/empty_networked_scene.tscn")
 	await get_tree().root.child_entered_tree
 	await get_tree().current_scene.child_entered_tree
 	await get_tree().current_scene.child_entered_tree
 	
-	server_node = get_tree().current_scene.get_node("Server")
-	server_node.get_tree().set_multiplayer(server_api, server_node.get_path())
-	
-	client_node = get_tree().current_scene.get_node("Client")
-	client_node.get_tree().set_multiplayer(client_api, client_node.get_path())
-	client_node.local_username = username
+	_set_up_server(map)
+	_set_up_client(map, username)
 	
 	return Error.OK
 
-func join_server(username: String, address: String, port: int) -> Error:
+func join_server(map: PackedScene, username: String, address: String, port: int) -> Error:
 	
 	# create a client to connect to the remote server
 	var result := _client.create_client(address, port)
@@ -65,22 +51,15 @@ func join_server(username: String, address: String, port: int) -> Error:
 	if result != Error.OK:
 		return result
 	
-	# load the scene, waiting for both its children to enter the tree (but not
-	# yet call _ready) so we can set up the client's path's multiplayer API and
-	# destroy the server node
-	client_api = SceneMultiplayer.new()
-	client_api.multiplayer_peer = _client
-	
-	get_tree().change_scene_to_file("res://scenes/networked.tscn")
+	# set up scene's multiplayer, waiting for both its children to enter the
+	# tree (but not yet call _ready) so we can set up their path's multiplayer API
+	get_tree().change_scene_to_file("res://network/empty_networked_scene.tscn")
 	await get_tree().root.child_entered_tree
 	await get_tree().current_scene.child_entered_tree
 	await get_tree().current_scene.child_entered_tree
 	
-	get_tree().current_scene.get_node("Server").queue_free()
-	
-	client_node = get_tree().current_scene.get_node("Client")
-	client_node.get_tree().set_multiplayer(client_api, client_node.get_path())
-	client_node.local_username = username
+	get_tree().current_scene.get_node("Server").queue_free() # destroy server node, we don't need it
+	_set_up_client(map, username)
 	
 	return Error.OK
 
@@ -92,25 +71,48 @@ func leave_server(reason: String = "") -> void:
 	server_api = null
 	client_api = null
 	
-	get_tree().change_scene_to_file("res://scenes/title.tscn")
+	get_tree().change_scene_to_file("res://network/title.tscn")
 	await get_tree().scene_changed
 	
 	_client.close()
 	_server.close()
 	
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	get_tree().current_scene.get_node("DisconnectReasonLabel").text = reason
-
-func connect_to_server_signal(on_peer_connected: Callable, on_peer_disconnected: Callable):
 	
-	server_api.peer_connected.connect(on_peer_connected)
-	server_api.peer_disconnected.connect(on_peer_disconnected)
+	if reason != "":
+		get_tree().current_scene.get_node("DisconnectedPopup").visible = true
+		get_tree().current_scene.get_node("DisconnectedPopup/Center/Host/Vertical/Reason").text = reason
 
-func connect_to_client_signal(on_peer_connected: Callable, on_peer_disconnected: Callable,
-	on_connected_to_server: Callable, on_connection_failed: Callable, on_server_disconnected: Callable):
+func _set_up_server(map: PackedScene):
 	
-	client_api.peer_connected.connect(on_peer_connected)
-	client_api.peer_disconnected.connect(on_peer_disconnected)
-	client_api.connected_to_server.connect(on_connected_to_server)
-	client_api.connection_failed.connect(on_connection_failed)
-	client_api.server_disconnected.connect(on_server_disconnected)
+	server_api = SceneMultiplayer.new()
+	server_api.multiplayer_peer = _server
+	
+	server_node = get_tree().current_scene.get_node("Server")
+	server_node.get_tree().set_multiplayer(server_api, server_node.get_path())
+	
+	server_api.peer_connected.connect(server_node._on_peer_connected)
+	server_api.peer_disconnected.connect(server_node._on_peer_disconnected)
+	
+	var server_map := map.instantiate()
+	server_map.get_node("ClientOnly").queue_free()
+	server_node.add_child(server_map)
+
+func _set_up_client(map: PackedScene, username: String):
+	
+	client_api = SceneMultiplayer.new()
+	client_api.multiplayer_peer = _client
+	
+	client_node = get_tree().current_scene.get_node("Client")
+	client_node.get_tree().set_multiplayer(client_api, client_node.get_path())
+	client_node.local_username = username
+	
+	client_api.peer_connected.connect(client_node._on_peer_connected)
+	client_api.peer_disconnected.connect(client_node._on_peer_disconnected)
+	client_api.connected_to_server.connect(client_node._on_connected_to_server)
+	client_api.connection_failed.connect(client_node._on_connection_failed)
+	client_api.server_disconnected.connect(client_node._on_server_disconnected)
+	
+	var client_map := map.instantiate()
+	client_map.get_node("ServerOnly").queue_free()
+	client_node.add_child(client_map)

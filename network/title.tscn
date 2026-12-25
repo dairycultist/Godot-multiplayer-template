@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://ch0huohdaycmc"]
+
+[ext_resource type="Script" uid="uid://cmc1usphiserr" path="res://connect_button.gd" id="1_4ignj"]
+[ext_resource type="Script" uid="uid://b00yqp65eirhu" path="res://quit_game_button.gd" id="1_sjjs1"]
+[ext_resource type="StyleBox" uid="uid://csol3exyg4fhv" path="res://stylebox.tres" id="1_wosw1"]
+[ext_resource type="Script" uid="uid://rjlo04k5xt5k" path="res://visibility_setter_button.gd" id="4_sjjs1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sjjs1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sjjs1"]
+bg_color = Color(0, 0, 0, 0.21568628)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 8.0
+expand_margin_top = 1.0
+expand_margin_right = 8.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtliv"]
+bg_color = Color(0, 0, 0, 0.078431375)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 8.0
+expand_margin_top = 1.0
+expand_margin_right = 8.0
+expand_margin_bottom = 3.0
+
+[node name="Title" type="Control" unique_id=1370441645]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sidebar" type="VBoxContainer" parent="." unique_id=656533203]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_right = 216.0
+grow_vertical = 2
+alignment = 1
+
+[node name="Join" type="Button" parent="Sidebar" unique_id=514389220 node_paths=PackedStringArray("target")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sjjs1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sjjs1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtliv")
+text = "Join
+"
+alignment = 0
+script = ExtResource("4_sjjs1")
+set_visibility_to = true
+target = NodePath("../../JoinPopup")
+
+[node name="Host" type="Button" parent="Sidebar" unique_id=794256820 node_paths=PackedStringArray("target")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sjjs1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sjjs1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtliv")
+text = "Host
+"
+alignment = 0
+script = ExtResource("4_sjjs1")
+set_visibility_to = true
+target = NodePath("../../HostPopup")
+
+[node name="Spacer" type="Control" parent="Sidebar" unique_id=1995824234]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="Quit" type="Button" parent="Sidebar" unique_id=1312659631]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sjjs1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sjjs1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtliv")
+text = "Quit"
+alignment = 0
+script = ExtResource("1_sjjs1")
+
+[node name="DisconnectedPopup" type="ColorRect" parent="." unique_id=153375536]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="Center" type="CenterContainer" parent="DisconnectedPopup" unique_id=1897995018]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 312.0
+offset_right = 628.0
+offset_bottom = 335.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="DisconnectedPopup/Center" unique_id=1268691949]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_wosw1")
+
+[node name="Vertical" type="VBoxContainer" parent="DisconnectedPopup/Center/Panel" unique_id=2014711841]
+layout_mode = 2
+
+[node name="Reason" type="Label" parent="DisconnectedPopup/Center/Panel/Vertical" unique_id=1154320431]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Disconnected"
+
+[node name="Button" type="Button" parent="DisconnectedPopup/Center/Panel/Vertical" unique_id=2053513722 node_paths=PackedStringArray("target")]
+layout_mode = 2
+text = "OK"
+script = ExtResource("4_sjjs1")
+target = NodePath("../../../..")
+
+[node name="JoinPopup" type="ColorRect" parent="." unique_id=1475457484]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="Center" type="CenterContainer" parent="JoinPopup" unique_id=51366896]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 312.0
+offset_right = 628.0
+offset_bottom = 335.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="JoinPopup/Center" unique_id=1756556631]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_wosw1")
+
+[node name="Vertical" type="VBoxContainer" parent="JoinPopup/Center/Panel" unique_id=123899717]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="JoinPopup/Center/Panel/Vertical" unique_id=1707552177 node_paths=PackedStringArray("target")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sjjs1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sjjs1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtliv")
+text = "Back"
+alignment = 0
+script = ExtResource("4_sjjs1")
+target = NodePath("../../../..")
+
+[node name="Label" type="Label" parent="JoinPopup/Center/Panel/Vertical" unique_id=1851511014]
+layout_mode = 2
+text = "Join server"
+
+[node name="IP" type="LineEdit" parent="JoinPopup/Center/Panel/Vertical" unique_id=843804733]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+placeholder_text = "IP (default: 127.0.0.1)"
+
+[node name="Port" type="LineEdit" parent="JoinPopup/Center/Panel/Vertical" unique_id=774073830]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+placeholder_text = "Port (default: 19132)"
+
+[node name="Username" type="LineEdit" parent="JoinPopup/Center/Panel/Vertical" unique_id=1237119921]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+placeholder_text = "Username"
+max_length = 16
+
+[node name="Join" type="Button" parent="JoinPopup/Center/Panel/Vertical" unique_id=1562453722 node_paths=PackedStringArray("ip_input", "port_input", "username_input", "failure_label")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Connect"
+script = ExtResource("1_4ignj")
+client_type = 1
+ip_input = NodePath("../IP")
+port_input = NodePath("../Port")
+username_input = NodePath("../Username")
+failure_label = NodePath("../FailureLabel")
+
+[node name="FailureLabel" type="Label" parent="JoinPopup/Center/Panel/Vertical" unique_id=2022052426]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+
+[node name="HostPopup" type="ColorRect" parent="." unique_id=2031551090]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="Center" type="CenterContainer" parent="HostPopup" unique_id=178091637]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 312.0
+offset_right = 628.0
+offset_bottom = 335.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HostPopup/Center" unique_id=310642329]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_wosw1")
+
+[node name="Vertical" type="VBoxContainer" parent="HostPopup/Center/Panel" unique_id=1061739812]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="HostPopup/Center/Panel/Vertical" unique_id=169877753 node_paths=PackedStringArray("target")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sjjs1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sjjs1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtliv")
+text = "Back"
+alignment = 0
+script = ExtResource("4_sjjs1")
+target = NodePath("../../../..")
+
+[node name="Label" type="Label" parent="HostPopup/Center/Panel/Vertical" unique_id=209424201]
+layout_mode = 2
+text = "Host server"
+
+[node name="Port" type="LineEdit" parent="HostPopup/Center/Panel/Vertical" unique_id=1702870803]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+placeholder_text = "Port (default: 19132)"
+
+[node name="Username" type="LineEdit" parent="HostPopup/Center/Panel/Vertical" unique_id=1664419916]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+placeholder_text = "Username"
+max_length = 16
+
+[node name="Host" type="Button" parent="HostPopup/Center/Panel/Vertical" unique_id=1205042099 node_paths=PackedStringArray("port_input", "username_input", "failure_label")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Start server
+"
+script = ExtResource("1_4ignj")
+port_input = NodePath("../Port")
+username_input = NodePath("../Username")
+failure_label = NodePath("../FailureLabel")
+
+[node name="FailureLabel" type="Label" parent="HostPopup/Center/Panel/Vertical" unique_id=1175182935]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
