@@ -14,3 +14,4 @@ tunnel to connect to.
   player, game already started, etc)
 - Readd chat
 - Send one's own PDO to other players when they connect
+- Lobby

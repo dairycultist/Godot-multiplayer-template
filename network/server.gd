@@ -1,6 +1,8 @@
 extends Node
 class_name Server
 
+var remote_pdo: Dictionary[int, Dictionary]
+
 func _on_peer_connected(id: int):
 	
 	# spawn the player locally (automatically replicated on clients through MultiplayerSpawner)

@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bl8ttf76cd0pe" path="res://network/client.gd" id="1_3kjn3"]
 [ext_resource type="Script" uid="uid://ca7f8ru1mg8ey" path="res://disconnect_button.gd" id="2_16m57"]
+[ext_resource type="Script" uid="uid://bbjc1tnwuy14b" path="res://network/rpc.gd" id="2_l7njw"]
 [ext_resource type="Script" uid="uid://b4toqjl1ct5yc" path="res://network/server.gd" id="3_l7njw"]
 
 [node name="World" type="Node" unique_id=682056448]
 
 [node name="Client" type="Node" parent="." unique_id=171699482]
 script = ExtResource("1_3kjn3")
+
+[node name="RPC" type="Node" parent="Client" unique_id=1949738789]
+script = ExtResource("2_l7njw")
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="Client" unique_id=1382076172]
 _spawnable_scenes = PackedStringArray("uid://d18s3cdq05uem")
@@ -94,6 +98,9 @@ script = ExtResource("2_16m57")
 
 [node name="Server" type="Node" parent="." unique_id=1960978760]
 script = ExtResource("3_l7njw")
+
+[node name="RPC" type="Node" parent="Server" unique_id=721815803]
+script = ExtResource("2_l7njw")
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="Server" unique_id=1595159971]
 _spawnable_scenes = PackedStringArray("uid://d18s3cdq05uem")

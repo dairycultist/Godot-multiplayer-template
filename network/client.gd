@@ -1,8 +1,9 @@
 extends Node
 class_name Client
 
-var local_pdo: Network.PDO
-var remote_pdo: Dictionary[int, Network.PDO]
+var local_pdo: Dictionary[String, Variant]
+## remote peer ID to their pdo
+var remote_pdo: Dictionary[int, Dictionary]
 
 var _connected := false
 
@@ -19,18 +20,22 @@ func _process(_delta: float) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			$CanvasLayer/EscapeMenu.visible = true
 
-func _on_peer_connected(_id: int):
-	# TODO send our player data object to the newly connected user
-	pass
+func _on_peer_connected(id: int):
+	# send our player data object to the newly connected user
+	$RPC.rpc_id(id, "register_pdo", local_pdo)
 
-func _on_peer_disconnected(_id: int):
-	# TODO deregister that player's data object
-	pass
+func _on_peer_disconnected(id: int):
+	# deregister that player's data object
+	remote_pdo.erase(id)
 
 func _on_connected_to_server():
+	
 	_connected = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	$CanvasLayer/AwaitingServerMenu.queue_free()
+	
+	# broadcast our player data object
+	$RPC.rpc("register_pdo", local_pdo)
 
 func _on_connection_failed():
 	Network.leave_server("Server did not respond.")

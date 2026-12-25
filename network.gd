@@ -7,13 +7,7 @@ extends Node
 
 # The server and client code focus on game logic.
 
-# player data object; data like their username and stuff
-class PDO:
-	var username: String
-	
-	@warning_ignore("shadowed_variable")
-	func _init(username: String) -> void:
-		self.username = username
+# pdo stands for PlayerDataObject (it's a dictionary of properties, like username)
 
 var _server := ENetMultiplayerPeer.new()
 var _client := ENetMultiplayerPeer.new()
@@ -24,7 +18,7 @@ var _client_api: MultiplayerAPI
 var server_node: Server
 var client_node: Client
 
-func host_server(map: PackedScene, pdo: PDO, port: int) -> Error:
+func host_server(map: PackedScene, pdo: Dictionary[String, Variant], port: int) -> Error:
 	
 	# create a local server
 	var result := _server.create_server(port, 8)
@@ -51,7 +45,7 @@ func host_server(map: PackedScene, pdo: PDO, port: int) -> Error:
 	
 	return Error.OK
 
-func join_server(map: PackedScene, pdo: PDO, address: String, port: int) -> Error:
+func join_server(map: PackedScene, pdo: Dictionary[String, Variant], address: String, port: int) -> Error:
 	
 	# create a client to connect to the remote server
 	var result := _client.create_client(address, port)
@@ -106,13 +100,14 @@ func _set_up_server(map: PackedScene):
 	server_map.get_node("ClientOnly").queue_free()
 	server_node.add_child(server_map)
 
-func _set_up_client(map: PackedScene, pdo: PDO):
+func _set_up_client(map: PackedScene, pdo: Dictionary[String, Variant]):
 	
 	_client_api = SceneMultiplayer.new()
 	_client_api.multiplayer_peer = _client
 	
 	client_node = get_tree().current_scene.get_node("Client")
 	client_node.get_tree().set_multiplayer(_client_api, client_node.get_path())
+	
 	client_node.local_pdo = pdo
 	
 	_client_api.peer_connected.connect(client_node._on_peer_connected)
