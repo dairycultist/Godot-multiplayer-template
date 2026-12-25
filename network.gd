@@ -83,7 +83,7 @@ func leave_server(reason: String = "") -> void:
 	
 	if reason != "":
 		get_tree().current_scene.get_node("DisconnectedPopup").visible = true
-		get_tree().current_scene.get_node("DisconnectedPopup/Center/Host/Vertical/Reason").text = reason
+		get_tree().current_scene.get_node("DisconnectedPopup/Center/Panel/Vertical/Reason").text = reason
 
 func _set_up_server(map: PackedScene):
 	

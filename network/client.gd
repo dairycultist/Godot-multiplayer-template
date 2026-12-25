@@ -20,7 +20,7 @@ func _process(_delta: float) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			$CanvasLayer/EscapeMenu.visible = true
 	
-	$CanvasLayer/PlayerList.text = local_pdo.get("username")
+	$CanvasLayer/PlayerList.text = local_pdo.get("username") + " (YOU)"
 	
 	for key in remote_pdo.keys():
 		$CanvasLayer/PlayerList.text += "\n" + remote_pdo.get(key).get("username")
