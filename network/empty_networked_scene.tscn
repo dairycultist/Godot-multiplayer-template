@@ -14,6 +14,8 @@ script = ExtResource("1_3kjn3")
 [node name="RPC" type="Node" parent="Client" unique_id=1949738789]
 script = ExtResource("2_l7njw")
 
+[node name="Map" type="Node" parent="Client" unique_id=608896075]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="Client" unique_id=754634018]
 
 [node name="AwaitingServerMenu" type="Control" parent="Client/CanvasLayer" unique_id=1373481182]
@@ -98,3 +100,5 @@ script = ExtResource("3_l7njw")
 
 [node name="RPC" type="Node" parent="Server" unique_id=721815803]
 script = ExtResource("2_l7njw")
+
+[node name="Map" type="Node" parent="Server" unique_id=1509932183]

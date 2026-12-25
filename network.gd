@@ -18,7 +18,7 @@ var _client_api: MultiplayerAPI
 var server_node: Server
 var client_node: Client
 
-func host_server(map: PackedScene, pdo: Dictionary[String, Variant], port: int) -> Error:
+func host_server(pdo: Dictionary[String, Variant], port: int) -> Error:
 	
 	# create a local server
 	var result := _server.create_server(port, 8)
@@ -40,12 +40,12 @@ func host_server(map: PackedScene, pdo: Dictionary[String, Variant], port: int) 
 	await get_tree().current_scene.child_entered_tree
 	await get_tree().current_scene.child_entered_tree
 	
-	_set_up_server(map)
-	_set_up_client(map, pdo)
+	_set_up_server()
+	_set_up_client(pdo)
 	
 	return Error.OK
 
-func join_server(map: PackedScene, pdo: Dictionary[String, Variant], address: String, port: int) -> Error:
+func join_server(pdo: Dictionary[String, Variant], address: String, port: int) -> Error:
 	
 	# create a client to connect to the remote server
 	var result := _client.create_client(address, port)
@@ -61,7 +61,7 @@ func join_server(map: PackedScene, pdo: Dictionary[String, Variant], address: St
 	await get_tree().current_scene.child_entered_tree
 	
 	get_tree().current_scene.get_node("Server").queue_free() # destroy server node, we don't need it
-	_set_up_client(map, pdo)
+	_set_up_client(pdo)
 	
 	return Error.OK
 
@@ -85,7 +85,7 @@ func leave_server(reason: String = "") -> void:
 		get_tree().current_scene.get_node("DisconnectedPopup").visible = true
 		get_tree().current_scene.get_node("DisconnectedPopup/Center/Panel/Vertical/Reason").text = reason
 
-func _set_up_server(map: PackedScene):
+func _set_up_server():
 	
 	_server_api = SceneMultiplayer.new()
 	_server_api.multiplayer_peer = _server
@@ -95,12 +95,8 @@ func _set_up_server(map: PackedScene):
 	
 	_server_api.peer_connected.connect(server_node._on_peer_connected)
 	_server_api.peer_disconnected.connect(server_node._on_peer_disconnected)
-	
-	var server_map := map.instantiate()
-	server_map.get_node("ClientOnly").queue_free()
-	server_node.add_child(server_map)
 
-func _set_up_client(map: PackedScene, pdo: Dictionary[String, Variant]):
+func _set_up_client(pdo: Dictionary[String, Variant]):
 	
 	_client_api = SceneMultiplayer.new()
 	_client_api.multiplayer_peer = _client
@@ -115,7 +111,3 @@ func _set_up_client(map: PackedScene, pdo: Dictionary[String, Variant]):
 	_client_api.connected_to_server.connect(client_node._on_connected_to_server)
 	_client_api.connection_failed.connect(client_node._on_connection_failed)
 	_client_api.server_disconnected.connect(client_node._on_server_disconnected)
-	
-	var client_map := map.instantiate()
-	client_map.get_node("ServerOnly").queue_free()
-	client_node.add_child(client_map)

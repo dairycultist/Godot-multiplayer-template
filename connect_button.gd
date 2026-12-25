@@ -36,9 +36,9 @@ func _on_button_down():
 		failure_label.text = "Username must not be empty."
 	else:
 		
-		var result := await Network.host_server(load("res://maps/test_map.tscn"), { "username": username }, port)\
+		var result := await Network.host_server({ "username": username }, port)\
 			if client_type == ClientType.HOST\
-			else await Network.join_server(load("res://maps/test_map.tscn"), { "username": username }, ip, port)
+			else await Network.join_server({ "username": username }, ip, port)
 		
 		match result:
 			Error.ERR_CANT_CREATE:
