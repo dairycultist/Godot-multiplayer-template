@@ -29,14 +29,18 @@ signal client_connection_failed()
 ## for then calling Network.leave_server().
 signal client_server_disconnected()
 
-# both the local server and client can use these, but only the local client
-# should modify them
+## (Server/Client) The PDO of the client local to this machine. Only the client
+## should modify this.
 var local_pdo: Dictionary[String, Variant]
-var remote_pdo: Dictionary[int, Dictionary] # remote peer ID to their pdo
+## (Server/Client) A mapping from remote peer IDs to their respective client's
+## PDO. Only the client should modify this.
+var remote_pdo: Dictionary[int, Dictionary]
 
 @warning_ignore("unused_signal")
+## (Server/Client) Emitted when a remote pdo is registered to remote_pdo.
 signal remote_pdo_registered(id: int, pdo: Dictionary[String, Variant])
 @warning_ignore("unused_signal")
+## (Server/Client) Emitted when a remote pdo is deregistered from remote_pdo.
 signal remote_pdo_deregistered(id: int, pdo: Dictionary[String, Variant])
 
 func host_server(pdo: Dictionary[String, Variant], port: int) -> Error:
