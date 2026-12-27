@@ -36,6 +36,10 @@ var local_pdo: Dictionary[String, Variant]
 ## PDO. Only the client should modify this.
 var remote_pdo: Dictionary[int, Dictionary]
 
+# (Server/Client) The GDO. The client should modify this only at the request of
+# the server. The client local to the server's machine should ignore the server.
+# TODO var gdo: Dictionary[String, Variant]
+
 @warning_ignore("unused_signal")
 ## (Server/Client) Emitted when a remote pdo is registered to remote_pdo.
 signal remote_pdo_registered(id: int, pdo: Dictionary[String, Variant])
@@ -98,6 +102,9 @@ func leave_server(reason: String = "") -> void:
 	_server_api = null
 	_client_api = null
 	
+	local_pdo.clear()
+	remote_pdo.clear()
+	
 	get_tree().change_scene_to_file("res://title.tscn")
 	await get_tree().scene_changed
 	
@@ -136,3 +143,8 @@ func _set_up_client(pdo: Dictionary[String, Variant]):
 	_client_api.connected_to_server.connect(client_connected_to_server.emit)
 	_client_api.connection_failed.connect(client_connection_failed.emit)
 	_client_api.server_disconnected.connect(client_server_disconnected.emit)
+
+## Returns true if the ID corresponds to a peer on this machine (the ID of the
+## client on this machine, and if this machine is the host, also 0).
+func is_id_local(id: int):
+	return _client_api.get_unique_id() == id or (_server_api and id == 0)

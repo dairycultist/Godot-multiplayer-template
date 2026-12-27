@@ -7,8 +7,8 @@ extends Node
 @rpc("any_peer", "call_remote", "reliable")
 func register_pdo(pdo: Dictionary[String, Variant]):
 	
-	# ignore PDOs that aren't remote (PDO of client on this machine)
-	if Network._client_api.get_unique_id() == multiplayer.get_remote_sender_id():
+	# ignore PDOs that aren't remote (i.e. this PDO is of client on this machine)
+	if Network.is_id_local(multiplayer.get_remote_sender_id()):
 		return
 
 	# client registers and emits signal for registering the PDO
