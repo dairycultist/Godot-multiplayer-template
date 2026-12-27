@@ -55,9 +55,8 @@ signal server_remote_pdo_updated(id: int, new_pdo: Dictionary[String, Variant])
 @warning_ignore("unused_signal")
 signal client_remote_pdo_updated(id: int, new_pdo: Dictionary[String, Variant])
 
-## Hosts a new server. The map server_init_map is loaded on the server before it
-## goes up, and the map client_init_map is loaded on the client before it attempts
-## to connect to the server.
+## Hosts a new server. For scripts within the maps that you wish to respond to
+## network signals, connect to those signals in _ready.
 func host_server(client_init_map: Resource, server_init_map: Resource,\
 	pdo: Dictionary[String, Variant], port: int) -> Error:
 	
@@ -89,8 +88,8 @@ func host_server(client_init_map: Resource, server_init_map: Resource,\
 	
 	return Error.OK
 
-## Hosts a new server. The map client_init_map is loaded on the client before it
-## attempts to connect to the server.
+## Hosts a new server. For scripts within the map that you wish to respond to
+## network signals, connect to those signals in _ready.
 func join_server(client_init_map: Resource, pdo: Dictionary[String, Variant],\
 	address: String, port: int) -> Error:
 	

@@ -24,20 +24,37 @@ tunnel to connect to.
 
 The high-level structure is as follows:
 
-When you connect to a server, you send a **PDO** (Player Data Object) to every
-other connected peer. PDOs are a dictionary of properties of a player.
-It by default only includes the username, but you can put any information you
-want in this, like team, visual customization, or whatever else. The network
-will automatically broadcast a client's initial PDO, but from then on it is
-the responsibility of the programmer to update it (I'll add a network util...).
+Before connecting to a server, you use the UI to create an initial **PDO**
+(Player Data Object) for yourself. PDOs are a dictionary of properties of a
+player. It by default only includes the username, but you can put any
+information you want in this, like team, visual customization, or whatever else.
 
-When you attempt to connect to a server, a networked scene is loaded that, once
-connected, the server is free to change the **map** of. A map is a scene that is
-loaded within the networked scene (rather than being set as the scene root).
+When you connect to a server, your initial PDO is automatically broadcasted to
+every peer (client and server). From then on it is the responsibility of the
+programmer to sync it whenever it is changed locally (I'll add a network util...).
+
+Similarly, the server creates a **GDO** (Game Data Object) that it syncs with
+all clients automatically when they join, and which serves a similar purpose as
+PDOs but for the gamestate instead of an individual client's playerstate.
+
+When you attempt to connect to a server, an "empty networked scene" is switched
+to that implements Godot's multiplayer node stuff. You don't have to know how
+it works or what its structure is. All you need to know is that you should not
+change the scene yourself after this point; instead, you use `Network.change_map`,
+which loads a scene called a **map** within the networked scene (rather than
+being set as the scene root). A map has a special structure that allows you to
+put server- and client-specific nodes into one scene.
+
 Maps are able to connect to signals provided by the network that respond to
-things like a new peer joining. Maps control game logic like spawning players,
-sending RPCs related to gameplay to communicate things like damage across the
-network, or acting as a lobby.
+things like (for a client) successfully connecting to the server (in which case
+you may want to switch maps from a loading screen to the game itself), or (for
+both the server and clients) a new peer connecting to the server (in which case
+you may want to send them some initial information, if not already contained
+within the PDOs/GDO). Maps control game logic like spawning players, sending RPCs
+related to gameplay to communicate things like damage across the network, or
+acting as a lobby. Anything!
 
-For the most part, you only need to create custom PDOs and maps to make a
-multiplayer game.
+TL;DR, every client owns a PDO (Player Data Object) they can update that other
+clients/the server can access, the server owns a GDO (Game Data Object) that it
+can update and that clients can access, and maps (scenes with a special structure
+and way of loading them to facillitate multiplayer logic) replace scenes.
