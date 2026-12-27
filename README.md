@@ -41,15 +41,3 @@ network, or acting as a lobby.
 
 For the most part, you only need to create custom PDOs and maps to make a
 multiplayer game.
-
-### Network
-
-`network.gd` provides helpers for hosting, joining, and leaving a server.
-DON'T use this to get information about the network; use the local
-"multiplayer" property instead (because the host has both the server and
-the client, and this property tells you which one a given node is).
-DO use this to easily fetch server_node and client_node (the root node of
-either environment) and connect to multiplayer API signals.
-
-`network_rpc.gd` provides RPC for fundamental operations on the network
-(just sending PDO updates for now).

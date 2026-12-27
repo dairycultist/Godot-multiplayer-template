@@ -12,7 +12,7 @@ func _ready() -> void:
 	Network.client_peer_connected.connect(func (_id: int):
 		_refresh_player_list()
 	)
-	Network.remote_pdo_updated.connect(func (_id: int, _new_pdo):
+	Network.client_remote_pdo_updated.connect(func (_id: int, _new_pdo):
 		_refresh_player_list()
 	)
 	Network.client_peer_disconnected.connect(func (id: int):
@@ -34,11 +34,11 @@ func _on_server_disconnected():
 
 func _refresh_player_list(id_to_ignore: int = 0):
 	
-	$CanvasLayer/PlayerList.text = Network.local_pdo.get("username") + " (YOU)"
+	$CanvasLayer/PlayerList.text = Network.client_local_pdo.get("username") + " (YOU)"
 	
-	for id in Network.remote_pdo.keys():
+	for id in Network.client_remote_pdo.keys():
 		if id == id_to_ignore:
 			continue
-		var pdo = Network.remote_pdo.get(id)
+		var pdo = Network.client_remote_pdo.get(id)
 		if not pdo.is_empty():
-			$CanvasLayer/PlayerList.text += "\n" + Network.remote_pdo.get(id).get("username")
+			$CanvasLayer/PlayerList.text += "\n" + Network.client_remote_pdo.get(id).get("username")
