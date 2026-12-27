@@ -15,9 +15,11 @@ signal server_peer_connected(id: int)
 ## (Server-side) Emitted when a client disconnects from the server.
 signal server_peer_disconnected(id: int)
 
-## (Client-side) Emitted when another client connects to the server.
+## (Client-side) Emitted when another client connects to the server. Before
+## being emitted, an empty PDO is added to remote_pdo under the given id.
 signal client_peer_connected(id: int)
-## (Client-side) Emitted when another client disconnects from the server.
+## (Client-side) Emitted when another client disconnects from the server. Only
+## after being emitted is their PDO in remote_pdo removed.
 signal client_peer_disconnected(id: int)
 ## (Client-side) Emitted when the client successfully connects to the server.
 ## This is only useful in the init_map, because the server can only change the
@@ -30,6 +32,8 @@ signal client_connection_failed()
 ## for then calling Network.leave_server().
 signal client_server_disconnected()
 
+## TODO I'm not really sure I like the host server and client sharing these
+## TODO I should really program it as if they're two separate machines...
 ## (Server/Client) The PDO of the client local to this machine. Only the client
 ## should modify this.
 var local_pdo: Dictionary[String, Variant]
@@ -42,11 +46,7 @@ var remote_pdo: Dictionary[int, Dictionary]
 # TODO var gdo: Dictionary[String, Variant]
 
 @warning_ignore("unused_signal")
-## (Server/Client) Emitted when a remote pdo is registered to remote_pdo.
-signal remote_pdo_registered(id: int, pdo: Dictionary[String, Variant])
-@warning_ignore("unused_signal")
-## (Server/Client) Emitted when a remote pdo is deregistered from remote_pdo.
-signal remote_pdo_deregistered(id: int, pdo: Dictionary[String, Variant])
+signal remote_pdo_updated(id: int, new_pdo: Dictionary[String, Variant])
 
 ## Hosts a new server. The map server_init_map is loaded on the server before it
 ## goes up, and the map client_init_map is loaded on the client before it attempts
@@ -148,9 +148,10 @@ func _set_up_client(pdo: Dictionary[String, Variant]):
 	
 	local_pdo = pdo
 	
-	_client_api.peer_connected.connect(client_peer_connected.emit)
-	_client_api.peer_disconnected.connect(client_peer_disconnected.emit)
-	_client_api.connected_to_server.connect(client_connected_to_server.emit)
+	_client_api.peer_connected.connect(_client_on_peer_connected)
+	_client_api.peer_disconnected.connect(_client_on_peer_disconnected)
+	_client_api.connected_to_server.connect(_client_on_connected_to_server)
+	
 	_client_api.connection_failed.connect(client_connection_failed.emit)
 	_client_api.server_disconnected.connect(client_server_disconnected.emit)
 
@@ -179,19 +180,25 @@ func change_map(map_resource: Resource, is_server_else_client: bool):
 	
 	map_parent.add_child(map)
 
-# TODO get the network to handle PDOs for us; the _on_peer_connected signal
-# TODO should probably even get a pdo parameter? or just create an empty pdo
-# TODO for them until they tell us to update it
-#func _on_peer_connected(id: int):
-#	# send our player data object to the newly connected user
-#	$RPC.rpc_id(id, "register_pdo", Network.local_pdo)
-#
-#func _on_peer_disconnected(id: int):
-#	# deregister that player's data object
-#	var pdo = Network.remote_pdo.get(id)
-#	Network.remote_pdo.erase(id)
-#	Network.remote_pdo_deregistered.emit(id, pdo)
-#
-#func _on_connected_to_server():
-#	# broadcast our player data object
-#	$RPC.rpc("register_pdo", Network.local_pdo)
+func _client_on_peer_connected(id: int):
+	# send our player data object to the newly connected user
+	_client_root.get_node("NetworkRPC").rpc_id(id, "update_pdo", Network.local_pdo)
+	# create an empty remote_pdo entry for them
+	remote_pdo.set(id, {})
+	# emit
+	client_peer_connected.emit(id)
+
+func _client_on_peer_disconnected(id: int):
+	# emit
+	client_peer_disconnected.emit(id)
+	# deregister that player's data object (deferred so other listeners of this
+	# signal can do something with it first if need be)
+	(func():
+		Network.remote_pdo.erase(id)
+	).call_deferred()
+
+func _client_on_connected_to_server():
+	# broadcast our player data object
+	_client_root.get_node("NetworkRPC").rpc("update_pdo", Network.local_pdo)
+	# emit
+	client_connected_to_server.emit()

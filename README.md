@@ -27,7 +27,9 @@ The high-level structure is as follows:
 When you connect to a server, you send a **PDO** (Player Data Object) to every
 other connected peer. PDOs are a dictionary of properties of a player.
 It by default only includes the username, but you can put any information you
-want in this, like team, visual customization, or whatever else.
+want in this, like team, visual customization, or whatever else. The network
+will automatically broadcast a client's initial PDO, but from then on it is
+the responsibility of the programmer to update it (I'll add a network util...).
 
 When you attempt to connect to a server, a networked scene is loaded that, once
 connected, the server is free to change the **map** of. A map is a scene that is
@@ -49,5 +51,5 @@ the client, and this property tells you which one a given node is).
 DO use this to easily fetch server_node and client_node (the root node of
 either environment) and connect to multiplayer API signals.
 
-`rpc.gd` provides shared RPCs to client.gd and server.gd for fundamental
-multiplayer logic like registering PDOs and changing maps.
+`network_rpc.gd` provides RPC for fundamental operations on the network
+(just sending PDO updates for now).

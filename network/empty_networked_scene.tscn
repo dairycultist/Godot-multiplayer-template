@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://cl6tkcn0r7qvo"]
 
+[ext_resource type="Script" uid="uid://bbjc1tnwuy14b" path="res://network/network_rpc.gd" id="1_88alu"]
+
 [node name="World" type="Node" unique_id=682056448]
 
 [node name="Client" type="Node" parent="." unique_id=171699482]
 
+[node name="NetworkRPC" type="Node" parent="Client" unique_id=832143778]
+script = ExtResource("1_88alu")
+
 [node name="Map" type="Node" parent="Client" unique_id=608896075]
 
 [node name="Server" type="Node" parent="." unique_id=1960978760]
+
+[node name="NetworkRPC" type="Node" parent="Server" unique_id=1248648456]
+script = ExtResource("1_88alu")
 
 [node name="Map" type="Node" parent="Server" unique_id=1509932183]

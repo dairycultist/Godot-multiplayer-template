@@ -8,13 +8,13 @@ extends Node
 # so it's nice
 
 @rpc("any_peer", "call_remote", "reliable")
-func register_pdo(pdo: Dictionary[String, Variant]):
+func update_pdo(pdo: Dictionary[String, Variant]):
 	
 	# ignore PDOs that aren't remote (i.e. this PDO is of client on this machine)
 	if Network.is_id_local(multiplayer.get_remote_sender_id()):
 		return
 	
-	# client registers and emits signal for registering the PDO
+	# client performs and emits signal for updating the PDO
 	if not multiplayer.is_server():
 		Network.remote_pdo.set(multiplayer.get_remote_sender_id(), pdo)
-		Network.remote_pdo_registered.emit(multiplayer.get_remote_sender_id(), pdo)
+		Network.remote_pdo_updated.emit(multiplayer.get_remote_sender_id(), pdo)
