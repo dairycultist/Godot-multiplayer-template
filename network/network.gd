@@ -144,10 +144,19 @@ func _set_up_server():
 	_server_root = get_tree().current_scene.get_node("Server")
 	_server_root.get_tree().set_multiplayer(_server_api, _server_root.get_path())
 	
-	# TODO have this insert/exsert PDO entries in server_remote_pdo the same way
-	# the client does it
-	_server_api.peer_connected.connect(server_peer_connected.emit)
-	_server_api.peer_disconnected.connect(server_peer_disconnected.emit)
+	_server_api.peer_connected.connect(func (id: int):
+		# create an empty remote PDO entry for them
+		server_remote_pdo.set(id, {})
+		# emit
+		server_peer_connected.emit(id)
+	)
+	_server_api.peer_disconnected.connect(func (id: int):
+		# emit
+		server_peer_disconnected.emit(id)
+		# after all the connected functions complete, erase that player's remote
+		# PDO entry
+		server_remote_pdo.erase(id)
+	)
 
 func _set_up_client(pdo: Dictionary[String, Variant]):
 	
@@ -160,9 +169,9 @@ func _set_up_client(pdo: Dictionary[String, Variant]):
 	client_local_pdo = pdo
 	
 	_client_api.peer_connected.connect(func (id: int):
-		# send our player data object to the newly connected user
+		# send our local PDO to the newly connected user
 		_client_root.get_node("NetworkRPC").rpc_id(id, "update_pdo", client_local_pdo)
-		# create an empty remote_pdo entry for them
+		# create an empty remote PDO entry for them
 		client_remote_pdo.set(id, {})
 		# emit
 		client_peer_connected.emit(id)
@@ -170,14 +179,12 @@ func _set_up_client(pdo: Dictionary[String, Variant]):
 	_client_api.peer_disconnected.connect(func (id: int):
 		# emit
 		client_peer_disconnected.emit(id)
-		# deregister that player's data object (deferred so other listeners of this
-		# signal can do something with it first if need be)
-		(func():
-			client_remote_pdo.erase(id)
-		).call_deferred()
+		# after all the connected functions complete, erase that player's remote
+		# PDO entry
+		client_remote_pdo.erase(id)
 	)
 	_client_api.connected_to_server.connect(func ():
-		# broadcast our player data object
+		# broadcast our local PDO
 		_client_root.get_node("NetworkRPC").rpc("update_pdo", client_local_pdo)
 		# emit
 		client_connected_to_server.emit()
