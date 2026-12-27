@@ -5,6 +5,8 @@ var is_local: bool
 func _enter_tree() -> void:
 	
 	# identify who this player belongs to
+	# TODO we're not gonna do it this way anymore since we're initializing
+	# TODO player actors based on PDOs we have locally, not through RPCs
 	var player_id := name.substr("Player".length()).to_int()
 	
 	# give the correct player authority

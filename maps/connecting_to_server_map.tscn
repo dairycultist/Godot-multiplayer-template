@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cn4ektxmjxmlj"]
+
+[ext_resource type="Script" uid="uid://ca7f8ru1mg8ey" path="res://ui/disconnect_button.gd" id="1_2h7r8"]
+[ext_resource type="Script" uid="uid://cruqum1i6e2iv" path="res://maps/connecting_to_server_map_client.gd" id="1_20qsg"]
+
+[node name="Game" type="Node" unique_id=621928921]
+
+[node name="ClientOnly" type="Node" parent="." unique_id=1309067637]
+script = ExtResource("1_20qsg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ClientOnly" unique_id=27012891]
+
+[node name="AwaitingServerMenu" type="Control" parent="ClientOnly/CanvasLayer" unique_id=1688697352]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ClientOnly/CanvasLayer/AwaitingServerMenu" unique_id=1713012358]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -33.0
+offset_right = 135.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Waiting for the server to respond..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisconnectButton" type="Button" parent="ClientOnly/CanvasLayer/AwaitingServerMenu" unique_id=704282121]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = 3.0
+offset_right = 62.5
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+script = ExtResource("1_2h7r8")
+
+[node name="ServerOnly" type="Node" parent="." unique_id=633743002]

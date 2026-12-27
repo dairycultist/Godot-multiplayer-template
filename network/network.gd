@@ -6,8 +6,9 @@ var _client := ENetMultiplayerPeer.new()
 var _server_api: MultiplayerAPI
 var _client_api: MultiplayerAPI
 
-var server_node: Server
-var client_node: Client
+# TODO maybe also want server_map_root and client_map_root
+var _server_root: Node
+var _client_root: Node
 
 ## (Server-side) Emitted when a client connects to the server.
 signal server_peer_connected(id: int)
@@ -47,7 +48,11 @@ signal remote_pdo_registered(id: int, pdo: Dictionary[String, Variant])
 ## (Server/Client) Emitted when a remote pdo is deregistered from remote_pdo.
 signal remote_pdo_deregistered(id: int, pdo: Dictionary[String, Variant])
 
-func host_server(pdo: Dictionary[String, Variant], port: int) -> Error:
+## Hosts a new server. The map server_init_map is loaded on the server before it
+## goes up, and the map client_init_map is loaded on the client before it attempts
+## to connect to the server.
+func host_server(client_init_map: Resource, server_init_map: Resource,\
+	pdo: Dictionary[String, Variant], port: int) -> Error:
 	
 	# create a local server
 	var result := _server.create_server(port, 8)
@@ -72,9 +77,15 @@ func host_server(pdo: Dictionary[String, Variant], port: int) -> Error:
 	_set_up_server()
 	_set_up_client(pdo)
 	
+	change_map(server_init_map, true)
+	change_map(client_init_map, false)
+	
 	return Error.OK
 
-func join_server(pdo: Dictionary[String, Variant], address: String, port: int) -> Error:
+## Hosts a new server. The map client_init_map is loaded on the client before it
+## attempts to connect to the server.
+func join_server(client_init_map: Resource, pdo: Dictionary[String, Variant],\
+	address: String, port: int) -> Error:
 	
 	# create a client to connect to the remote server
 	var result := _client.create_client(address, port)
@@ -92,12 +103,11 @@ func join_server(pdo: Dictionary[String, Variant], address: String, port: int) -
 	get_tree().current_scene.get_node("Server").queue_free() # destroy server node, we don't need it
 	_set_up_client(pdo)
 	
+	change_map(client_init_map, false)
+	
 	return Error.OK
 
 func leave_server(reason: String = "") -> void:
-	
-	server_node = null
-	client_node = null
 	
 	_server_api = null
 	_client_api = null
@@ -122,8 +132,8 @@ func _set_up_server():
 	_server_api = SceneMultiplayer.new()
 	_server_api.multiplayer_peer = _server
 	
-	server_node = get_tree().current_scene.get_node("Server")
-	server_node.get_tree().set_multiplayer(_server_api, server_node.get_path())
+	_server_root = get_tree().current_scene.get_node("Server")
+	_server_root.get_tree().set_multiplayer(_server_api, _server_root.get_path())
 	
 	_server_api.peer_connected.connect(server_peer_connected.emit)
 	_server_api.peer_disconnected.connect(server_peer_disconnected.emit)
@@ -133,8 +143,8 @@ func _set_up_client(pdo: Dictionary[String, Variant]):
 	_client_api = SceneMultiplayer.new()
 	_client_api.multiplayer_peer = _client
 	
-	client_node = get_tree().current_scene.get_node("Client")
-	client_node.get_tree().set_multiplayer(_client_api, client_node.get_path())
+	_client_root = get_tree().current_scene.get_node("Client")
+	_client_root.get_tree().set_multiplayer(_client_api, _client_root.get_path())
 	
 	local_pdo = pdo
 	
@@ -148,3 +158,40 @@ func _set_up_client(pdo: Dictionary[String, Variant]):
 ## client on this machine, and if this machine is the host, also 0).
 func is_id_local(id: int):
 	return _client_api.get_unique_id() == id or (_server_api and id == 0)
+
+func change_map(map_resource: Resource, is_server_else_client: bool):
+	
+	var map = map_resource.instantiate()
+	var map_parent
+	
+	if is_server_else_client:
+		map.get_node("ClientOnly").queue_free()
+		map.remove_child(map.get_node("ClientOnly")) # so it never enters the scene tree and calls _ready
+		map_parent = _server_root.get_node("Map")
+	else:
+		map.get_node("ServerOnly").queue_free()
+		map.remove_child(map.get_node("ServerOnly"))
+		map_parent = _client_root.get_node("Map")
+	
+	# delete current map
+	for child in map_parent.get_children():
+		child.queue_free()
+	
+	map_parent.add_child(map)
+
+# TODO get the network to handle PDOs for us; the _on_peer_connected signal
+# TODO should probably even get a pdo parameter? or just create an empty pdo
+# TODO for them until they tell us to update it
+#func _on_peer_connected(id: int):
+#	# send our player data object to the newly connected user
+#	$RPC.rpc_id(id, "register_pdo", Network.local_pdo)
+#
+#func _on_peer_disconnected(id: int):
+#	# deregister that player's data object
+#	var pdo = Network.remote_pdo.get(id)
+#	Network.remote_pdo.erase(id)
+#	Network.remote_pdo_deregistered.emit(id, pdo)
+#
+#func _on_connected_to_server():
+#	# broadcast our player data object
+#	$RPC.rpc("register_pdo", Network.local_pdo)

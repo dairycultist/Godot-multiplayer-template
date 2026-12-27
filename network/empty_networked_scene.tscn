@@ -1,73 +1,11 @@
 [gd_scene format=3 uid="uid://cl6tkcn0r7qvo"]
 
-[ext_resource type="Script" uid="uid://bl8ttf76cd0pe" path="res://network/client.gd" id="1_3kjn3"]
-[ext_resource type="Script" uid="uid://ca7f8ru1mg8ey" path="res://ui/disconnect_button.gd" id="2_16m57"]
-[ext_resource type="Script" uid="uid://bbjc1tnwuy14b" path="res://network/rpc.gd" id="2_l7njw"]
-[ext_resource type="Script" uid="uid://b4toqjl1ct5yc" path="res://network/server.gd" id="3_l7njw"]
-
 [node name="World" type="Node" unique_id=682056448]
 
 [node name="Client" type="Node" parent="." unique_id=171699482]
-script = ExtResource("1_3kjn3")
-
-[node name="RPC" type="Node" parent="Client" unique_id=1949738789]
-script = ExtResource("2_l7njw")
 
 [node name="Map" type="Node" parent="Client" unique_id=608896075]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Client/Map" unique_id=754634018]
-
-[node name="AwaitingServerMenu" type="Control" parent="Client/Map/CanvasLayer" unique_id=1373481182]
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="Client/Map/CanvasLayer/AwaitingServerMenu" unique_id=218088075]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -135.0
-offset_top = -33.0
-offset_right = 135.0
-offset_bottom = -10.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Waiting for the server to respond..."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DisconnectButton" type="Button" parent="Client/Map/CanvasLayer/AwaitingServerMenu" unique_id=1386819441]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -62.5
-offset_top = 3.0
-offset_right = 62.5
-offset_bottom = 34.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Back"
-script = ExtResource("2_16m57")
-
 [node name="Server" type="Node" parent="." unique_id=1960978760]
-script = ExtResource("3_l7njw")
-
-[node name="RPC" type="Node" parent="Server" unique_id=721815803]
-script = ExtResource("2_l7njw")
 
 [node name="Map" type="Node" parent="Server" unique_id=1509932183]
