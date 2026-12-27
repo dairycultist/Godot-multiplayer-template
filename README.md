@@ -32,8 +32,10 @@ want in this, like team, visual customization, or whatever else.
 When you attempt to connect to a server, a networked scene is loaded that, once
 connected, the server is free to change the **map** of. A map is a scene that is
 loaded within the networked scene (rather than being set as the scene root).
-Maps control game logic like spawning players, sending RPCs related to gameplay
-to communicate things like damage across the network, or acting as a lobby.
+Maps are able to connect to signals provided by the network that respond to
+things like a new peer joining. Maps control game logic like spawning players,
+sending RPCs related to gameplay to communicate things like damage across the
+network, or acting as a lobby.
 
 For the most part, you only need to create custom PDOs and maps to make a
 multiplayer game.
@@ -45,9 +47,7 @@ DON'T use this to get information about the network; use the local
 "multiplayer" property instead (because the host has both the server and
 the client, and this property tells you which one a given node is).
 DO use this to easily fetch server_node and client_node (the root node of
-either environment).
-
-`client.gd` and `server.gd` script handle multiplayer API signals.
+either environment) and connect to multiplayer API signals.
 
 `rpc.gd` provides shared RPCs to client.gd and server.gd for fundamental
 multiplayer logic like registering PDOs and changing maps.

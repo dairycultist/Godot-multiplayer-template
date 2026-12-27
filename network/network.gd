@@ -9,6 +9,26 @@ var _client_api: MultiplayerAPI
 var server_node: Server
 var client_node: Client
 
+## (Server-side) Emitted when a client connects to the server.
+signal server_peer_connected(id: int)
+## (Server-side) Emitted when a client disconnects from the server.
+signal server_peer_disconnected(id: int)
+
+## (Client-side) Emitted when another client connects to the server.
+signal client_peer_connected(id: int)
+## (Client-side) Emitted when another client disconnects from the server.
+signal client_peer_disconnected(id: int)
+## (Client-side) Emitted when the client successfully connects to the server.
+## This is only useful in the init_map, because the server can only change the
+## map you're on after you've connected and this has been emitted.
+signal client_connected_to_server()
+## (Client-side) Emitted when the client fails to connect to the server. This is
+## only useful in the init_map.
+signal client_connection_failed()
+## (Client-side) Emitted when the server shuts down. The client is responsible
+## for then calling Network.leave_server().
+signal client_server_disconnected()
+
 # both the local server and client can use these, but only the local client
 # should modify them
 var local_pdo: Dictionary[String, Variant]
@@ -94,8 +114,8 @@ func _set_up_server():
 	server_node = get_tree().current_scene.get_node("Server")
 	server_node.get_tree().set_multiplayer(_server_api, server_node.get_path())
 	
-	_server_api.peer_connected.connect(server_node._on_peer_connected)
-	_server_api.peer_disconnected.connect(server_node._on_peer_disconnected)
+	_server_api.peer_connected.connect(server_peer_connected.emit)
+	_server_api.peer_disconnected.connect(server_peer_disconnected.emit)
 
 func _set_up_client(pdo: Dictionary[String, Variant]):
 	
@@ -107,8 +127,8 @@ func _set_up_client(pdo: Dictionary[String, Variant]):
 	
 	local_pdo = pdo
 	
-	_client_api.peer_connected.connect(client_node._on_peer_connected)
-	_client_api.peer_disconnected.connect(client_node._on_peer_disconnected)
-	_client_api.connected_to_server.connect(client_node._on_connected_to_server)
-	_client_api.connection_failed.connect(client_node._on_connection_failed)
-	_client_api.server_disconnected.connect(client_node._on_server_disconnected)
+	_client_api.peer_connected.connect(client_peer_connected.emit)
+	_client_api.peer_disconnected.connect(client_peer_disconnected.emit)
+	_client_api.connected_to_server.connect(client_connected_to_server.emit)
+	_client_api.connection_failed.connect(client_connection_failed.emit)
+	_client_api.server_disconnected.connect(client_server_disconnected.emit)
