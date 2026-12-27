@@ -16,20 +16,21 @@ tunnel to connect to.
 - Lobby
 - Readd player spawning (occurs after you start the game from the lobby based on the PDOs we have,
   also locks other players from joining)
-- PDO is only updated across the network on connect; there should be a way to
+- PDO is currently only updated across the network on connect; there should be a way to
   change it locally and then broadcast the updated PDO
+- there should also be a GDO (game data object), basically just a PDO for the server
 
 ## Doc
 
 The high-level structure is as follows:
-	
-When you connect to a server, you send a **PDO** to every other connected peer.
-PDO stands for Player Data Object; it's a dictionary of properties of a player.
+
+When you connect to a server, you send a **PDO** (Player Data Object) to every
+other connected peer. PDOs are a dictionary of properties of a player.
 It by default only includes the username, but you can put any information you
 want in this, like team, visual customization, or whatever else.
 
 When you attempt to connect to a server, a networked scene is loaded that, once
-connected, the server is free to change the *map* of. A map is a scene that is
+connected, the server is free to change the **map** of. A map is a scene that is
 loaded within the networked scene (rather than being set as the scene root).
 Maps control game logic like spawning players, sending RPCs related to gameplay
 to communicate things like damage across the network, or acting as a lobby.

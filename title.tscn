@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://ch0huohdaycmc"]
 
-[ext_resource type="Script" uid="uid://cmc1usphiserr" path="res://connect_button.gd" id="1_4ignj"]
-[ext_resource type="Script" uid="uid://b00yqp65eirhu" path="res://quit_game_button.gd" id="1_sjjs1"]
-[ext_resource type="StyleBox" uid="uid://csol3exyg4fhv" path="res://stylebox.tres" id="1_wosw1"]
-[ext_resource type="Script" uid="uid://rjlo04k5xt5k" path="res://visibility_setter_button.gd" id="4_sjjs1"]
+[ext_resource type="Script" uid="uid://cmc1usphiserr" path="res://ui/connect_button.gd" id="1_4ignj"]
+[ext_resource type="Script" uid="uid://b00yqp65eirhu" path="res://ui/quit_game_button.gd" id="1_sjjs1"]
+[ext_resource type="StyleBox" uid="uid://csol3exyg4fhv" path="res://ui/stylebox.tres" id="1_wosw1"]
+[ext_resource type="Script" uid="uid://rjlo04k5xt5k" path="res://ui/visibility_setter_button.gd" id="4_sjjs1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sjjs1"]
 

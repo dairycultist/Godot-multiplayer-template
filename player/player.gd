@@ -25,9 +25,9 @@ func _ready() -> void:
 	
 	if is_local:
 		$Camera.make_current()
-		$Username.text = Network.client_node.local_pdo.username
+		$Username.text = Network.local_pdo.username
 	else:
-		$Username.text = Network.client_node.remote_pdo.get(get_multiplayer_authority())
+		$Username.text = Network.remote_pdo.get(get_multiplayer_authority())
 
 func _physics_process(_delta: float) -> void:
 	

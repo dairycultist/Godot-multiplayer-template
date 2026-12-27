@@ -8,10 +8,10 @@ extends Node
 func register_pdo(pdo: Dictionary[String, Variant]):
 	
 	if multiplayer.is_server():
-		Network.server_node.remote_pdo.set(multiplayer.get_remote_sender_id(), pdo)
+		Network.remote_pdo.set(multiplayer.get_remote_sender_id(), pdo)
 	else:
-		Network.client_node.remote_pdo.set(multiplayer.get_remote_sender_id(), pdo)
-		Network.client_node.remote_pdo_registered.emit(multiplayer.get_remote_sender_id(), pdo)
+		Network.remote_pdo.set(multiplayer.get_remote_sender_id(), pdo)
+		Network.remote_pdo_registered.emit(multiplayer.get_remote_sender_id(), pdo)
 
 @rpc("any_peer", "call_local", "reliable")
 func change_map(map_path: String):

@@ -9,6 +9,16 @@ var _client_api: MultiplayerAPI
 var server_node: Server
 var client_node: Client
 
+# both the local server and client can use these, but only the local client
+# should modify them
+var local_pdo: Dictionary[String, Variant]
+var remote_pdo: Dictionary[int, Dictionary] # remote peer ID to their pdo
+
+@warning_ignore("unused_signal")
+signal remote_pdo_registered(id: int, pdo: Dictionary[String, Variant])
+@warning_ignore("unused_signal")
+signal remote_pdo_deregistered(id: int, pdo: Dictionary[String, Variant])
+
 func host_server(pdo: Dictionary[String, Variant], port: int) -> Error:
 	
 	# create a local server
@@ -64,7 +74,7 @@ func leave_server(reason: String = "") -> void:
 	_server_api = null
 	_client_api = null
 	
-	get_tree().change_scene_to_file("res://network/title.tscn")
+	get_tree().change_scene_to_file("res://title.tscn")
 	await get_tree().scene_changed
 	
 	_client.close()
@@ -95,7 +105,7 @@ func _set_up_client(pdo: Dictionary[String, Variant]):
 	client_node = get_tree().current_scene.get_node("Client")
 	client_node.get_tree().set_multiplayer(_client_api, client_node.get_path())
 	
-	client_node.local_pdo = pdo
+	local_pdo = pdo
 	
 	_client_api.peer_connected.connect(client_node._on_peer_connected)
 	_client_api.peer_disconnected.connect(client_node._on_peer_disconnected)

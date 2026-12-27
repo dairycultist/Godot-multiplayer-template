@@ -1,10 +1,10 @@
 extends Node
 class_name Server
 
-var remote_pdo: Dictionary[int, Dictionary]
-
 func _ready() -> void:
-	$RPC.change_map("res://maps/test_map.tscn")
+	
+	if Network.server_node: # scuffed since we don't want this to run if we're just gonna delete it
+		$RPC.change_map("res://maps/test_map.tscn")
 
 func _on_peer_connected(id: int):
 	$RPC.rpc_id(id, "change_map", "res://maps/test_map.tscn")
